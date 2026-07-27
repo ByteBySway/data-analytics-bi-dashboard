@@ -14,7 +14,7 @@
 
 ## 🌐 Live Production Demo
 * **Live Web App**: [https://insightpulse-bi.vercel.app](https://insightpulse-bi.vercel.app)
-* **GitHub Repository**: [https://github.com/ByteBySway/data-analytics-bi-dashboard](https://github.com/ByteBySway/data-analytics-bi-dashboard)
+* **GitHub Repository**: [https://github.com/ByteBySway/insightpulse-bi](https://github.com/ByteBySway/insightpulse-bi)
 
 ---
 
@@ -22,13 +22,13 @@
 
 ### 📊 1. Executive KPI Command Center
 - Real-time monitoring of Monthly Recurring Revenue (**MRR $142.8k**, `+18.4%`), Annual Run Rate (**ARR $1.71M**), Customer Acquisition Cost (**CAC $284**), and Net Churn Rate (`1.18%`).
-- Interactive Chart.js multi-segment line charts and regional revenue share donut charts.
+- Interactive Chart.js multi-segment line charts, regional revenue share donut charts, and customer cohort retention heatmaps.
 
 ### 🛠️ 2. Custom Dashboard Builder
-- Add custom widgets (Bar Charts, Doughnut Charts) to tailor executive dashboards to your business needs.
+- Add custom widgets (Bar Charts, Doughnut Charts, Line Area Charts) to tailor executive dashboards to your business needs.
 
 ### 🔍 3. SQL Query Studio & Aggregation Engine
-- Built-in SQL Query runner for executing aggregation queries with instant tabular grid results.
+- Built-in SQL Query runner for executing aggregation queries with instant tabular grid results and execution timing metrics (`14ms`).
 
 ### 🤖 4. InsightPulse AI Analyst Assistant
 - Floating conversational assistant providing natural language answers to business queries regarding MRR, CAC, and regional revenue growth.
@@ -53,8 +53,8 @@
 ## 🚀 Quick Start Guide
 
 ```bash
-git clone https://github.com/ByteBySway/data-analytics-bi-dashboard.git
-cd data-analytics-bi-dashboard
+git clone https://github.com/ByteBySway/insightpulse-bi.git
+cd insightpulse-bi
 npm install
 npm run dev
 ```
