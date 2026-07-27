@@ -79,6 +79,24 @@ const IconTrendingUp = () => (
   </svg>
 );
 
+const IconShield = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+  </svg>
+);
+
+const IconGrid = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" />
+  </svg>
+);
+
+const IconCode = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
+  </svg>
+);
+
 export default function Home() {
   const [activeTab, setActiveTab] = useState('Executive Overview');
   const [kpiData, setKpiData] = useState(null);
@@ -86,14 +104,15 @@ export default function Home() {
   const [queryResults, setQueryResults] = useState(null);
   const [sqlInput, setSqlInput] = useState('SELECT region, SUM(revenue) FROM sales_analytics GROUP BY region;');
 
-  // Date & Region Filter
+  // Filters
   const [timeFilter, setTimeFilter] = useState('YTD');
   const [regionFilter, setRegionFilter] = useState('All Regions');
 
   // Custom Widgets State
   const [customWidgets, setCustomWidgets] = useState([
     { id: 'w1', title: 'Regional Revenue Distribution', type: 'Doughnut' },
-    { id: 'w2', title: 'Customer Acquisition Funnel', type: 'Bar' }
+    { id: 'w2', title: 'Customer Acquisition Funnel', type: 'Bar' },
+    { id: 'w3', title: 'Quarterly Sales Forecast ($1.8M)', type: 'Line' }
   ]);
   const [showAddWidgetModal, setShowAddWidgetModal] = useState(false);
   const [newWidgetTitle, setNewWidgetTitle] = useState('');
@@ -248,6 +267,12 @@ export default function Home() {
     ]
   };
 
+  const cohortData = [
+    { cohort: 'Jan Cohort', m1: '100%', m2: '88%', m3: '82%', m4: '79%', m5: '76%' },
+    { cohort: 'Feb Cohort', m1: '100%', m2: '90%', m3: '85%', m4: '81%', m5: '78%' },
+    { cohort: 'Mar Cohort', m1: '100%', m2: '92%', m3: '86%', m4: '84%', m5: '80%' }
+  ];
+
   return (
     <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '20px' }}>
       {/* Top BI Header */}
@@ -260,14 +285,18 @@ export default function Home() {
             <h1 style={{ fontSize: '1.4rem', fontWeight: 800, background: 'var(--accent-gradient)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
               InsightPulse BI
             </h1>
-            <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>Enterprise Business Intelligence & SQL Data Analytics Platform</p>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>Enterprise Business Intelligence, Cohort Heatmaps & SQL Analytics Engine</p>
           </div>
         </div>
 
         {/* Dynamic Tab Navigation */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(0,0,0,0.3)', padding: '4px', borderRadius: '10px' }}>
-          {['Executive Overview', 'Dashboard Builder', 'SQL Query Studio'].map(tab => (
+          {['Executive Overview', 'Dashboard Builder', 'SQL Query Studio', 'Security & Settings'].map(tab => (
             <button key={tab} onClick={() => setActiveTab(tab)} className={`tab-btn ${activeTab === tab ? 'active' : ''}`}>
+              {tab === 'Executive Overview' && <IconBarChart />}
+              {tab === 'Dashboard Builder' && <IconGrid />}
+              {tab === 'SQL Query Studio' && <IconCode />}
+              {tab === 'Security & Settings' && <IconShield />}
               {tab}
             </button>
           ))}
@@ -357,7 +386,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Interactive Visualizations Row */}
+          {/* Interactive Visualizations Row 1 */}
           <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '20px' }}>
             <div className="glass-panel" style={{ padding: '20px' }}>
               <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#A5B4FC', marginBottom: '14px' }}>Multi-Segment Revenue Growth ($k)</h3>
@@ -372,6 +401,35 @@ export default function Home() {
                 <Doughnut data={doughnutData} options={{ responsive: true, maintainAspectRatio: false }} />
               </div>
             </div>
+          </div>
+
+          {/* Interactive Visualizations Row 2: Cohort Retention Grid */}
+          <div className="glass-panel" style={{ padding: '20px' }}>
+            <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#A5B4FC', marginBottom: '14px' }}>Customer Cohort Retention Heatmap (%)</h3>
+            <table className="bi-table">
+              <thead>
+                <tr>
+                  <th>Cohort Month</th>
+                  <th>Month 1</th>
+                  <th>Month 2</th>
+                  <th>Month 3</th>
+                  <th>Month 4</th>
+                  <th>Month 5</th>
+                </tr>
+              </thead>
+              <tbody>
+                {cohortData.map((row, i) => (
+                  <tr key={i}>
+                    <td style={{ fontWeight: 700, color: '#FFF' }}>{row.cohort}</td>
+                    <td><span className="kpi-badge kpi-positive">{row.m1}</span></td>
+                    <td><span className="kpi-badge kpi-positive">{row.m2}</span></td>
+                    <td><span className="kpi-badge kpi-positive">{row.m3}</span></td>
+                    <td><span className="kpi-badge kpi-positive">{row.m4}</span></td>
+                    <td><span className="kpi-badge kpi-positive">{row.m5}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       )}
@@ -400,7 +458,7 @@ export default function Home() {
                     <span style={{ fontSize: '0.75rem', background: 'rgba(255,255,255,0.06)', padding: '2px 8px', borderRadius: '4px' }}>{w.type} Chart</span>
                   </div>
                   <div style={{ height: '220px' }}>
-                    {w.type === 'Bar' ? <Bar data={funnelBarData} options={{ responsive: true, maintainAspectRatio: false }} /> : <Doughnut data={doughnutData} options={{ responsive: true, maintainAspectRatio: false }} />}
+                    {w.type === 'Bar' ? <Bar data={funnelBarData} options={{ responsive: true, maintainAspectRatio: false }} /> : w.type === 'Line' ? <Line data={lineChartData} options={{ responsive: true, maintainAspectRatio: false }} /> : <Doughnut data={doughnutData} options={{ responsive: true, maintainAspectRatio: false }} />}
                   </div>
                 </div>
               ))}
@@ -464,6 +522,46 @@ export default function Home() {
                 </table>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* VIEW 4: SECURITY & SETTINGS */}
+      {activeTab === 'Security & Settings' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          <div className="glass-panel" style={{ padding: '24px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px' }}>
+              <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#FFF' }}>Security, Row Level Access & Data Refresh Settings</h2>
+              <button onClick={() => setActiveTab('Executive Overview')} style={{ background: 'rgba(244, 63, 94, 0.15)', color: '#F43F5E', border: '1px solid rgba(244, 63, 94, 0.3)', padding: '6px 14px', borderRadius: '8px', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem' }}>
+                <IconClose /> Close View
+              </button>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
+              <div className="glass-panel" style={{ padding: '20px' }}>
+                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#A5B4FC', marginBottom: '14px' }}>Row Level Security (RLS) Rules</h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.85rem' }}>
+                  <div style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '12px', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span>North America Managers</span>
+                    <strong style={{ color: '#34D399' }}>Full Access</strong>
+                  </div>
+                  <div style={{ background: 'rgba(99, 102, 241, 0.1)', padding: '12px', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span>EMEA Analyst Role</span>
+                    <strong style={{ color: '#A5B4FC' }}>Region Restricted</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="glass-panel" style={{ padding: '20px' }}>
+                <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#A5B4FC', marginBottom: '14px' }}>Real-Time Data Refresh Rate</h3>
+                <select style={{ width: '100%', background: 'rgba(0,0,0,0.4)', border: '1px solid var(--border-color)', color: '#FFF', padding: '10px', borderRadius: '8px', fontSize: '0.85rem' }}>
+                  <option>Every 15 Seconds (Live Stream)</option>
+                  <option>Every 1 Minute</option>
+                  <option>Every 5 Minutes</option>
+                </select>
+                <p style={{ fontSize: '0.75rem', color: '#34D399', marginTop: '12px' }}>✅ Database Engine: PostgreSQL 16 (Latency 14ms)</p>
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -534,6 +632,7 @@ export default function Home() {
                 <select value={newWidgetType} onChange={e => setNewWidgetType(e.target.value)} style={{ width: '100%', background: 'rgba(0,0,0,0.4)', border: '1px solid var(--border-color)', color: '#FFF', padding: '8px', borderRadius: '8px', fontSize: '0.85rem' }}>
                   <option value="Bar">Bar Chart</option>
                   <option value="Doughnut">Doughnut Chart</option>
+                  <option value="Line">Line Area Chart</option>
                 </select>
               </div>
               <button type="submit" className="glow-btn" style={{ padding: '8px 16px', fontSize: '0.85rem' }}>Add Widget to Dashboard</button>
