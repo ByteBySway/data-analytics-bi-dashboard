@@ -221,7 +221,7 @@ export default function Home() {
     document.body.removeChild(link);
   };
 
-  // Chart Configs
+  // High-Contrast Dark Mode Chart Configurations
   const lineChartData = {
     labels: revenueData?.months || ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     datasets: [
@@ -229,19 +229,57 @@ export default function Home() {
         label: 'SaaS Enterprise',
         data: revenueData?.saasRevenue || [68, 74, 82, 91, 105, 118, 126, 134, 142, 158, 170, 185],
         borderColor: '#06B6D4',
-        backgroundColor: 'rgba(6, 182, 212, 0.1)',
+        backgroundColor: 'rgba(6, 182, 212, 0.15)',
         fill: true,
         tension: 0.4
       },
       {
         label: 'E-Commerce',
         data: revenueData?.ecommerceRevenue || [45, 48, 52, 58, 64, 70, 72, 79, 85, 92, 104, 115],
-        borderColor: '#6366F1',
-        backgroundColor: 'rgba(99, 102, 241, 0.1)',
+        borderColor: '#818CF8',
+        backgroundColor: 'rgba(129, 140, 248, 0.15)',
         fill: true,
         tension: 0.4
       }
     ]
+  };
+
+  const chartOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'top',
+        labels: {
+          color: '#F9FAFB', // Bright high-contrast white font for legends!
+          font: {
+            family: 'Inter',
+            size: 13,
+            weight: '600'
+          },
+          usePointStyle: true,
+          padding: 16
+        }
+      },
+      tooltip: {
+        backgroundColor: 'rgba(17, 24, 39, 0.95)',
+        titleColor: '#F9FAFB',
+        bodyColor: '#38BDF8',
+        borderColor: 'rgba(6, 182, 212, 0.4)',
+        borderWidth: 1,
+        padding: 12
+      }
+    },
+    scales: {
+      x: {
+        ticks: { color: '#9CA3AF', font: { family: 'Inter', size: 11 } },
+        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+      },
+      y: {
+        ticks: { color: '#9CA3AF', font: { family: 'Inter', size: 11 } },
+        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+      }
+    }
   };
 
   const doughnutData = {
@@ -249,10 +287,25 @@ export default function Home() {
     datasets: [
       {
         data: [48, 26, 18, 8],
-        backgroundColor: ['#06B6D4', '#6366F1', '#10B981', '#F59E0B'],
+        backgroundColor: ['#06B6D4', '#818CF8', '#10B981', '#F59E0B'],
         borderWidth: 0
       }
     ]
+  };
+
+  const doughnutOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'right',
+        labels: {
+          color: '#F9FAFB', // Bright high-contrast white font!
+          font: { family: 'Inter', size: 12, weight: '600' },
+          padding: 14
+        }
+      }
+    }
   };
 
   const funnelBarData = {
@@ -261,7 +314,7 @@ export default function Home() {
       {
         label: 'Conversion Funnel',
         data: [120000, 24000, 8500, 3200],
-        backgroundColor: ['rgba(6, 182, 212, 0.7)', 'rgba(99, 102, 241, 0.7)', 'rgba(16, 185, 129, 0.7)', 'rgba(245, 158, 11, 0.7)'],
+        backgroundColor: ['rgba(6, 182, 212, 0.8)', 'rgba(129, 140, 248, 0.8)', 'rgba(16, 185, 129, 0.8)', 'rgba(245, 158, 11, 0.8)'],
         borderRadius: 8
       }
     ]
@@ -389,23 +442,23 @@ export default function Home() {
           {/* Interactive Visualizations Row 1 */}
           <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '20px' }}>
             <div className="glass-panel" style={{ padding: '20px' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#A5B4FC', marginBottom: '14px' }}>Multi-Segment Revenue Growth ($k)</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#F9FAFB', marginBottom: '14px' }}>Multi-Segment Revenue Growth ($k)</h3>
               <div style={{ height: '280px' }}>
-                <Line data={lineChartData} options={{ responsive: true, maintainAspectRatio: false }} />
+                <Line data={lineChartData} options={chartOptions} />
               </div>
             </div>
 
             <div className="glass-panel" style={{ padding: '20px' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#A5B4FC', marginBottom: '14px' }}>Regional Revenue Share</h3>
+              <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#F9FAFB', marginBottom: '14px' }}>Regional Revenue Share</h3>
               <div style={{ height: '260px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Doughnut data={doughnutData} options={{ responsive: true, maintainAspectRatio: false }} />
+                <Doughnut data={doughnutData} options={doughnutOptions} />
               </div>
             </div>
           </div>
 
           {/* Interactive Visualizations Row 2: Cohort Retention Grid */}
           <div className="glass-panel" style={{ padding: '20px' }}>
-            <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#A5B4FC', marginBottom: '14px' }}>Customer Cohort Retention Heatmap (%)</h3>
+            <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#F9FAFB', marginBottom: '14px' }}>Customer Cohort Retention Heatmap (%)</h3>
             <table className="bi-table">
               <thead>
                 <tr>
@@ -455,10 +508,10 @@ export default function Home() {
                 <div key={w.id} className="glass-panel" style={{ padding: '20px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
                     <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#38BDF8' }}>{w.title}</h3>
-                    <span style={{ fontSize: '0.75rem', background: 'rgba(255,255,255,0.06)', padding: '2px 8px', borderRadius: '4px' }}>{w.type} Chart</span>
+                    <span style={{ fontSize: '0.75rem', background: 'rgba(255,255,255,0.06)', padding: '2px 8px', borderRadius: '4px', color: '#E5E7EB' }}>{w.type} Chart</span>
                   </div>
                   <div style={{ height: '220px' }}>
-                    {w.type === 'Bar' ? <Bar data={funnelBarData} options={{ responsive: true, maintainAspectRatio: false }} /> : w.type === 'Line' ? <Line data={lineChartData} options={{ responsive: true, maintainAspectRatio: false }} /> : <Doughnut data={doughnutData} options={{ responsive: true, maintainAspectRatio: false }} />}
+                    {w.type === 'Bar' ? <Bar data={funnelBarData} options={chartOptions} /> : w.type === 'Line' ? <Line data={lineChartData} options={chartOptions} /> : <Doughnut data={doughnutData} options={doughnutOptions} />}
                   </div>
                 </div>
               ))}
