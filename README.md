@@ -1,6 +1,6 @@
 # 🚀 InsightPulse BI: Enterprise Data Analytics & Business Intelligence Dashboard
 
-![InsightPulse BI Banner](banner.jpg)
+![Data Analytics BI Banner](banner.jpg)
 
 [![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://insightpulse-bi.vercel.app)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14.2-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
